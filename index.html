@@ -1,0 +1,1192 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f4f6f8;
+    --color-background-info: #4f46e5;
+    --color-brand-primary: #4f46e5;
+    --color-brand-secondary: #7c3aed;
+    --color-brand-accent: #06b6d4;
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #334155;
+    --color-text-tertiary: #64748b;
+    --color-text-info: #ffffff;
+    --color-border-secondary: #cbd5e1;
+    --color-border-tertiary: #e2e8f0;
+    --border-radius-md: 12px;
+    --border-radius-lg: 20px;
+    --shadow-sm: 0 4px 6px -1px rgba(79, 70, 229, 0.05), 0 2px 4px -1px rgba(79, 70, 229, 0.03);
+    --shadow-md: 0 10px 25px -3px rgba(79, 70, 229, 0.15), 0 4px 10px -2px rgba(79, 70, 229, 0.05);
+    --color-tip-gradient-start: #eef2ff;
+    --color-tip-gradient-end: #ffffff;
+    --color-passed-stripes: rgba(0, 0, 0, 0.04);
+  }
+
+  html.dark-theme {
+    --color-background-primary: #1e293b;
+    --color-background-secondary: #0f172a;
+    --color-background-info: #6366f1;
+    --color-brand-primary: #818cf8;
+    --color-brand-secondary: #a78bfa;
+    --color-brand-accent: #22d3ee;
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #cbd5e1;
+    --color-text-tertiary: #94a3b8;
+    --color-text-info: #ffffff;
+    --color-border-secondary: #475569;
+    --color-border-tertiary: #334155;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 25px -3px rgba(0, 0, 0, 0.6), 0 4px 10px -2px rgba(0, 0, 0, 0.4);
+    --color-tip-gradient-start: #1e293b;
+    --color-tip-gradient-end: #0f172a;
+    --color-passed-stripes: rgba(255, 255, 255, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background-secondary);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  .root {
+    padding: 1rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .phase-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 6px 16px;
+    border-radius: 40px;
+    border: 1px solid var(--color-border-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--color-background-primary);
+    color: var(--color-text-secondary);
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+
+  .tab:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--color-text-secondary);
+  }
+
+  .tab.active {
+    background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-secondary));
+    color: var(--color-text-info);
+    border-color: transparent;
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    transform: translateY(-2px);
+  }
+
+  .phase-block {
+    display: none;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .phase-block.visible {
+    display: block;
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    margin-bottom: 1.5rem;
+  }
+
+  .week-card {
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .week-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #e2e8f0, #cbd5e1);
+    transition: all 0.4s ease;
+    opacity: 0.6;
+  }
+
+  .week-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-border-secondary);
+  }
+
+  .week-card:hover::before {
+    background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-accent));
+    opacity: 1;
+    height: 5px;
+  }
+
+  .week-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 4px;
+  }
+
+  .week-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .topic-list {
+    list-style: none;
+  }
+
+  .topic-list li {
+    font-size: 14.5px;
+    color: var(--color-text-secondary);
+    padding: 8px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: opacity 0.2s;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .dot-blue {
+    background: #3b82f6;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+  }
+
+  .dot-teal {
+    background: #14b8a6;
+    box-shadow: 0 0 8px rgba(20, 184, 166, 0.4);
+  }
+
+  .dot-amber {
+    background: #f59e0b;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+  }
+
+  .dot-purple {
+    background: #8b5cf6;
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+  }
+
+  .dot-coral {
+    background: #f43f5e;
+    box-shadow: 0 0 8px rgba(244, 63, 94, 0.4);
+  }
+
+  .section-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text-tertiary);
+    margin: 1.5rem 0 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--color-border-tertiary);
+    padding-bottom: 6px;
+  }
+
+  .resource-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .chip {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 30px;
+    border: 1px solid var(--color-border-secondary);
+    color: var(--color-text-secondary);
+    background: var(--color-background-primary);
+    transition: all 0.2s;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+
+  .chip:hover {
+    background: var(--color-background-info);
+    color: var(--color-text-info);
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .progress-bar-wrap {
+    background: var(--color-border-tertiary);
+    border-radius: 8px;
+    height: 8px;
+    margin: 1rem 0;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-accent));
+    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .round-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 2.5rem;
+  }
+
+  .round-card {
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .round-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #e2e8f0;
+    transition: all 0.3s ease;
+  }
+
+  .round-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-md);
+  }
+
+  .round-card:hover::before {
+    background: linear-gradient(180deg, var(--color-brand-primary), var(--color-brand-secondary));
+    width: 5px;
+  }
+
+  .round-num {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 8px;
+  }
+
+  .round-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 10px;
+  }
+
+  .round-desc {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  .tip-box {
+    background: linear-gradient(to right, var(--color-tip-gradient-start), var(--color-tip-gradient-end));
+    border-left: 4px solid var(--color-brand-primary);
+    border-radius: var(--border-radius-md);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tip-box strong {
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
+
+  .daily-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 12px;
+    border-bottom: 1px solid var(--color-border-tertiary);
+    padding: 10px 0;
+    transition: background 0.2s;
+  }
+
+  .daily-row:first-child {
+    border-top: 1px solid var(--color-border-tertiary);
+  }
+
+  .daily-row:hover {
+    background: rgba(0, 0, 0, 0.01);
+  }
+
+  .time-cell {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-tertiary);
+    display: flex;
+    align-items: flex-start;
+    padding-right: 16px;
+    border-right: 1px solid var(--color-border-tertiary);
+    padding-top: 2px;
+  }
+
+  .task-cell {
+    font-size: 14.5px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .stat-card {
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1rem;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-border-secondary);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  /* Custom Checkbox */
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--color-background-primary);
+    margin: 0;
+    font: inherit;
+    color: currentColor;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-border-secondary);
+    border-radius: 6px;
+    display: inline-grid;
+    place-content: center;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    transform: translateY(1px);
+  }
+
+  input[type="checkbox"]::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    transform: scale(0);
+    transition: 150ms transform cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: inset 1em 1em var(--color-background-primary);
+    background-color: var(--color-background-primary);
+    transform-origin: center;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  }
+
+  input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-secondary));
+    border-color: transparent;
+    transform: translateY(1px) scale(1.05);
+  }
+
+  input[type="checkbox"]:checked::before {
+    transform: scale(1);
+  }
+
+  input[type="checkbox"]:hover:not(:checked) {
+    border-color: #888;
+  }
+
+  /* Calendar UI */
+  .daily-layout {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 850px) {
+    .daily-layout {
+      flex-direction: column;
+    }
+  }
+
+  .calendar-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 320px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 850px) {
+    .calendar-container {
+      width: 100%;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  .month-card {
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1rem;
+    box-shadow: var(--shadow-sm);
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .month-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    text-align: center;
+    color: var(--color-text-primary);
+    letter-spacing: 0.05em;
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    justify-items: center;
+  }
+
+  .day-header {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-text-tertiary);
+    text-align: center;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    width: 100%;
+  }
+
+  .day-cell {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    color: var(--color-text-secondary);
+  }
+
+  .day-cell:hover:not(.empty) {
+    background: var(--color-border-tertiary);
+    color: var(--color-text-primary);
+    transform: translateY(-2px);
+  }
+
+  .day-cell.active {
+    background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-secondary));
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    transform: scale(1.1);
+    font-weight: 700;
+    border-color: transparent;
+  }
+
+  .day-cell.empty {
+    pointer-events: none;
+    background: transparent;
+  }
+
+  .day-cell.passed {
+    color: var(--color-text-tertiary);
+    background: repeating-linear-gradient(45deg, transparent, transparent 4px, var(--color-passed-stripes) 4px, var(--color-passed-stripes) 8px);
+    opacity: 0.7;
+  }
+
+  #daily-schedule-view {
+    display: none;
+    flex: 1;
+    margin: 0;
+    min-width: 300px;
+  }
+
+  #daily-schedule-view.visible {
+    display: block;
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .daily-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--color-border-tertiary);
+    color: var(--color-text-primary);
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-tertiary);
+    color: var(--color-text-primary);
+    font-size: 1.25rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-sm);
+    z-index: 100;
+  }
+  .theme-toggle:hover {
+    transform: scale(1.1);
+  }
+  @media (max-width: 600px) {
+    .theme-toggle { top: 1rem; right: 1rem; }
+  }
+</style>
+
+<script>
+  if (localStorage.getItem('theme') !== 'light') {
+    document.documentElement.classList.add('dark-theme');
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.getElementById('theme-toggle');
+    if (document.documentElement.classList.contains('dark-theme')) toggle.innerText = '☀️';
+    toggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark-theme');
+      const isDark = document.documentElement.classList.contains('dark-theme');
+      toggle.innerText = isDark ? '☀️' : '🌙';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  });
+</script>
+
+<button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
+
+<div class="root">
+  <h2 style="text-align: center; font-size: 24px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 1.5rem; letter-spacing: -0.01em;">2-Month Campus Placement Preparation Plan <span style="color: var(--color-brand-primary);">— May to June 2026</span></h2>
+
+  <div class="summary-grid">
+    <div class="stat-card">
+      <div class="stat-label">Days left</div>
+      <div class="stat-value" id="days-left">61</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Weeks of prep</div>
+      <div class="stat-value">8</div> 
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Rounds to crack</div>
+      <div class="stat-value">3</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Daily target hrs</div>
+      <div class="stat-value">4–5</div>
+    </div>
+  </div>
+
+  <div class="phase-tabs">
+    <button class="tab" onclick="show('overview')">Overview</button>
+    <button class="tab" onclick="show('month1')">May — Foundation</button>
+    <button class="tab" onclick="show('month2')">June — Advanced</button>
+    <button class="tab active" onclick="show('daily')">Daily Schedule</button>
+    <button class="tab" onclick="show('rounds')">Round-wise Tips</button>
+  </div>
+
+  <div id="overview" class="phase-block">
+    <div class="section-label">What the 8 weeks look like</div>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-label">Week 1 — May 1–7</div>
+        <div class="week-title">Aptitude + Python/Java Basics</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-amber"></span>Quant: Number theory, percentages, ratios</li>
+          <li><span class="dot dot-blue"></span>Python: OOP, data structures, file I/O</li>
+          <li><span class="dot dot-blue"></span>Java: OOP, collections, exceptions</li>
+          <li><span class="dot dot-teal"></span>Arrays & strings — easy problems (LeetCode)</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Week 2 — May 8–14</div>
+        <div class="week-title">Aptitude + Core DSA I</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-amber"></span>Quant: Time-speed-work, profit/loss</li>
+          <li><span class="dot dot-blue"></span>Logical: Series, blood relations, coding</li>
+          <li><span class="dot dot-teal"></span>Linked lists, stacks, queues</li>
+          <li><span class="dot dot-teal"></span>Recursion basics</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Week 3 — May 15–21</div>
+        <div class="week-title">DSA II + Data Science Basics</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-teal"></span>Trees: BST, traversals, height, LCA</li>
+          <li><span class="dot dot-purple"></span>Pandas, NumPy, Matplotlib basics</li>
+          <li><span class="dot dot-purple"></span>EDA, data cleaning techniques</li>
+          <li><span class="dot dot-amber"></span>Verbal: RC passages, sentence correction</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Week 4 — May 22–31</div>
+        <div class="week-title">DSA III + ML Fundamentals</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-teal"></span>Graphs: BFS, DFS, shortest path</li>
+          <li><span class="dot dot-purple"></span>Supervised learning: Regression, classification</li>
+          <li><span class="dot dot-purple"></span>Scikit-learn pipelines</li>
+          <li><span class="dot dot-amber"></span>Mock aptitude test (full length)</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Week 5 — June 1–7</div>
+        <div class="week-title">Advanced DSA + SQL</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-teal"></span>DP: 0/1 knapsack, LCS, LIS</li>
+          <li><span class="dot dot-teal"></span>Sorting algorithms in depth</li>
+          <li><span class="dot dot-blue"></span>SQL: Joins, subqueries, window functions</li>
+          <li><span class="dot dot-coral"></span>Project 1 — start & document</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Week 6 — June 8–14</div>
+        <div class="week-title">Core CS + Project Polishing</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-blue"></span>OS: Processes, threads, deadlock, memory</li>
+          <li><span class="dot dot-blue"></span>DBMS: Normalization, transactions, ACID</li>
+          <li><span class="dot dot-blue"></span>Networks: TCP/IP, HTTP, DNS basics</li>
+          <li><span class="dot dot-coral"></span>Finalise & push projects to GitHub</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Week 7 — June 15–21</div>
+        <div class="week-title">Mock Tests + Interview Prep</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-amber"></span>2 full mock aptitude tests</li>
+          <li><span class="dot dot-teal"></span>50+ medium DSA problems on timer</li>
+          <li><span class="dot dot-coral"></span>HR: Tell me about yourself, strengths/weaknesses</li>
+          <li><span class="dot dot-purple"></span>ML: Model evaluation, overfitting, bias-variance</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Week 8 — June 22–30</div>
+        <div class="week-title">Revision + Final Mock Interviews</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-teal"></span>Revise all DSA patterns & formulas</li>
+          <li><span class="dot dot-amber"></span>Speed drills — aptitude under 45 min</li>
+          <li><span class="dot dot-coral"></span>Mock interview with a friend/peer</li>
+          <li><span class="dot dot-blue"></span>Revise resume & projects end-to-end</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-label">Recommended platforms</div>
+    <div class="resource-row">
+      <span class="chip">LeetCode — DSA</span>
+      <span class="chip">HackerRank — assessments</span>
+      <span class="chip">IndiaBix — aptitude</span>
+      <span class="chip">Kaggle — ML practice</span>
+      <span class="chip">GeeksForGeeks — CS theory</span>
+      <span class="chip">SQLZoo / LeetCode DB</span>
+      <span class="chip">Striver's A2Z DSA sheet</span>
+    </div>
+  </div>
+
+  <div id="month1" class="phase-block">
+    <div class="section-label">May — Build the foundation (weeks 1–4)</div>
+
+    <div class="tip-box"><strong>Goal:</strong> Lock in aptitude basics, revise language fundamentals, and get
+      comfortable with easy-medium DSA. Target 15–20 LeetCode easy problems per week.</div>
+
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-label">Aptitude focus</div>
+        <div class="week-title">Quantitative</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-amber"></span>Number systems, LCM/HCF</li>
+          <li><span class="dot dot-amber"></span>Percentages, profit & loss</li>
+          <li><span class="dot dot-amber"></span>Time, speed, distance</li>
+          <li><span class="dot dot-amber"></span>Time & work, pipes & cisterns</li>
+          <li><span class="dot dot-amber"></span>Simple & compound interest</li>
+          <li><span class="dot dot-amber"></span>Permutation & combination basics</li>
+          <li><span class="dot dot-amber"></span>Probability basics</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Aptitude focus</div>
+        <div class="week-title">Logical & Verbal</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-amber"></span>Series completion — number & letter</li>
+          <li><span class="dot dot-amber"></span>Blood relations, directions</li>
+          <li><span class="dot dot-amber"></span>Seating arrangement, syllogisms</li>
+          <li><span class="dot dot-amber"></span>Reading comprehension</li>
+          <li><span class="dot dot-amber"></span>Sentence correction, error spotting</li>
+          <li><span class="dot dot-amber"></span>Para jumbles</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">DSA focus — May</div>
+        <div class="week-title">Core Data Structures</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-teal"></span>Arrays — two pointers, sliding window</li>
+          <li><span class="dot dot-teal"></span>Strings — palindrome, anagram patterns</li>
+          <li><span class="dot dot-teal"></span>Linked lists — reversal, cycle detection</li>
+          <li><span class="dot dot-teal"></span>Stacks & queues — monotonic stack</li>
+          <li><span class="dot dot-teal"></span>Binary search — standard & variants</li>
+          <li><span class="dot dot-teal"></span>Trees — traversals, BST operations</li>
+          <li><span class="dot dot-teal"></span>Hashing — frequency maps</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Language / DS focus — May</div>
+        <div class="week-title">Python & Java Core</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-blue"></span>Python: List comp, generators, decorators</li>
+          <li><span class="dot dot-blue"></span>Python: OOP, dunder methods, modules</li>
+          <li><span class="dot dot-blue"></span>Java: Interfaces, abstract classes</li>
+          <li><span class="dot dot-blue"></span>Java: Collections — ArrayList, HashMap</li>
+          <li><span class="dot dot-purple"></span>Pandas: groupby, merge, pivot</li>
+          <li><span class="dot dot-purple"></span>NumPy: broadcasting, indexing</li>
+          <li><span class="dot dot-purple"></span>Matplotlib/Seaborn: basic plots</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="month2" class="phase-block">
+    <div class="section-label">June — Go deeper & sharpen (weeks 5–8)</div>
+
+    <div class="tip-box"><strong>Goal:</strong> Master advanced DSA, finish core CS theory, polish projects, and do mock
+      interviews. Target 10+ medium DSA problems per week on a timer.</div>
+
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-label">DSA focus — June</div>
+        <div class="week-title">Advanced Patterns</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-teal"></span>Graphs — BFS/DFS, Dijkstra, Topo sort</li>
+          <li><span class="dot dot-teal"></span>Dynamic programming — 1D & 2D DP</li>
+          <li><span class="dot dot-teal"></span>Heaps — top-K, merge K lists</li>
+          <li><span class="dot dot-teal"></span>Tries — word search, autocomplete</li>
+          <li><span class="dot dot-teal"></span>Backtracking — subsets, permutations</li>
+          <li><span class="dot dot-teal"></span>Greedy — interval scheduling, activity</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Core CS — June</div>
+        <div class="week-title">Theory Rounds</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-blue"></span>OS: Process scheduling, deadlock, paging</li>
+          <li><span class="dot dot-blue"></span>DBMS: ER model, normalization, SQL</li>
+          <li><span class="dot dot-blue"></span>CN: OSI/TCP model, HTTP, DNS, sockets</li>
+          <li><span class="dot dot-blue"></span>OOP: SOLID principles, design patterns</li>
+          <li><span class="dot dot-blue"></span>System design basics (for dev roles)</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">ML/DS focus — June</div>
+        <div class="week-title">Machine Learning Prep</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-purple"></span>Supervised: Linear/logistic regression</li>
+          <li><span class="dot dot-purple"></span>Tree models: Decision tree, random forest</li>
+          <li><span class="dot dot-purple"></span>Unsupervised: K-means, PCA</li>
+          <li><span class="dot dot-purple"></span>Evaluation: Precision, recall, F1, ROC-AUC</li>
+          <li><span class="dot dot-purple"></span>Bias-variance tradeoff, overfitting</li>
+          <li><span class="dot dot-purple"></span>Feature engineering, cross-validation</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Projects & HR — June</div>
+        <div class="week-title">Portfolio + Soft Skills</div>
+        <ul class="topic-list">
+          <li><span class="dot dot-coral"></span>2 polished projects on GitHub</li>
+          <li><span class="dot dot-coral"></span>Know every line of your project</li>
+          <li><span class="dot dot-coral"></span>STAR format for behavioural questions</li>
+          <li><span class="dot dot-coral"></span>Tell me about yourself — 90 sec pitch</li>
+          <li><span class="dot dot-coral"></span>Why this company? — research each company</li>
+          <li><span class="dot dot-coral"></span>Mock interviews — 3 full rounds minimum</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="daily" class="phase-block visible">
+    <div class="section-label">Interactive Calendar</div>
+    <div class="daily-layout">
+      <div class="calendar-container" id="calendar-wrapper"></div>
+
+      <div id="daily-schedule-view" class="week-card">
+        <div class="tip-box" style="margin: 0; border: none; background: transparent; padding: 0;">Select a day from the
+          calendar to view your schedule.</div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <div id="rounds" class="phase-block">
+    <div class="section-label">How to approach each round</div>
+    <div class="round-cards">
+      <div class="round-card">
+        <div class="round-num">Round 1</div>
+        <div class="round-name">Aptitude test</div>
+        <div class="round-desc">Aim for 90%+ accuracy. Speed matters — practice under time. Target: finish quant in 25
+          min, logical in 20 min, verbal in 15 min.</div>
+      </div>
+      <div class="round-card">
+        <div class="round-num">Round 2</div>
+        <div class="round-name">Coding / DSA assessment</div>
+        <div class="round-desc">Read both problems fully before coding. Solve brute force first, then optimise. Always
+          check edge cases. For DS roles, expect pandas/ML problem too.</div>
+      </div>
+      <div class="round-card">
+        <div class="round-num">Round 3</div>
+        <div class="round-name">Technical + HR interview</div>
+        <div class="round-desc">Talk through your thought process aloud. Own your projects — interviewers probe deeply.
+          For every answer, give a concrete example.</div>
+      </div>
+    </div>
+
+
+
+    <div class="tip-box"><strong>Golden rule for coding rounds:</strong> Always say your approach out loud before you
+      type. Even if stuck, explain what you know — partial credit is real, and interviewers value communication.</div>
+    <div class="tip-box"><strong>Project tip:</strong> Build one end-to-end project per domain you're targeting. Dev: a
+      REST API or full-stack app. DS/ML: EDA + model training + evaluation on a real dataset. Push clean code with a
+      proper README to GitHub.</div>
+
+  </div>
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.phase-block').forEach(b => b.classList.remove('visible'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('visible');
+    if (window.event && window.event.target) {
+      window.event.target.classList.add('active');
+    }
+  }
+
+  const topicsByWeek = {
+    1: ['Quant: Number theory, percentages, ratios', 'Python: OOP, data structures, file I/O', 'Java: OOP, collections, exceptions', 'Arrays & strings — easy problems (LeetCode)'],
+    2: ['Quant: Time-speed-work, profit/loss', 'Logical: Series, blood relations, coding', 'Linked lists, stacks, queues', 'Recursion basics'],
+    3: ['Trees: BST, traversals, height, LCA', 'Pandas, NumPy, Matplotlib basics', 'EDA, data cleaning techniques', 'Verbal: RC passages, sentence correction'],
+    4: ['Graphs: BFS, DFS, shortest path', 'Supervised learning: Regression, classification', 'Scikit-learn pipelines', 'Mock aptitude test (full length)'],
+    5: ['DP: 0/1 knapsack, LCS, LIS', 'Sorting algorithms in depth', 'SQL: Joins, subqueries, window functions', 'Project 1 — start & document'],
+    6: ['OS: Processes, threads, deadlock, memory', 'DBMS: Normalization, transactions, ACID', 'Networks: TCP/IP, HTTP, DNS basics', 'Finalise & push projects to GitHub'],
+    7: ['2 full mock aptitude tests', '50+ medium DSA problems on timer', 'HR: Tell me about yourself, strengths/weaknesses', 'ML: Model evaluation, overfitting, bias-variance'],
+    8: ['Revise all DSA patterns & formulas', 'Speed drills — aptitude under 45 min', 'Mock interview with a friend/peer', 'Revise resume & projects end-to-end']
+  };
+
+  window.openDay = function (year, monthIndex, day, isWeekend, weekNum, element) {
+    document.querySelectorAll('.day-cell').forEach(c => c.classList.remove('active'));
+    element.classList.add('active');
+
+    const view = document.getElementById('daily-schedule-view');
+    view.classList.add('visible');
+
+    const dateObj = new Date(year, monthIndex, day);
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const title = dateObj.toLocaleDateString('en-US', options);
+    const dateStr = `${year}-${monthIndex}-${day}`;
+
+    let html = `<div class="daily-title">${title} <span style="font-weight: 500; color: var(--color-text-tertiary); font-size: 14px; margin-left: 8px;">(Week ${weekNum})</span></div>`;
+
+    if (isWeekend) {
+      html += `
+      <div class="tip-box"><strong>Saturday:</strong> Full mock test (aptitude 60 min + coding 2 problems on timer).</div>
+      <div class="tip-box"><strong>Sunday:</strong> Revise the week's topics, update GitHub projects, do 1 mock interview question.</div>
+      <div class="section-label" style="margin-top:2rem;">Topics to review (Week ${weekNum}):</div>
+      <ul class="topic-list" style="margin-bottom:1rem;">
+    `;
+      topicsByWeek[weekNum].forEach((topic) => {
+        html += `<li><span class="dot dot-teal"></span> <span>${topic}</span></li>`;
+      });
+      html += `</ul>`;
+    } else {
+      html += `
+      <div class="daily-row" style="border-top: none;"><div class="time-cell">6:00–7:00</div><div class="task-cell"><span class="task-text">Aptitude practice (Quant/Logical on IndiaBix)</span></div></div>
+      <div class="daily-row"><div class="time-cell">8:00–10:00</div><div class="task-cell"><span class="task-text">DSA Practice — study topic, solve 2-3 problems</span></div></div>
+      <div class="daily-row"><div class="time-cell">11:00–12:30</div><div class="task-cell"><span class="task-text">Language / Data Science Practice</span></div></div>
+      <div class="daily-row"><div class="time-cell">4:00–5:00</div><div class="task-cell"><span class="task-text">Core CS Theory (OS/DBMS/CN/OOP)</span></div></div>
+      <div class="daily-row" style="border-bottom: none;"><div class="time-cell">9:00–9:30</div><div class="task-cell"><span class="task-text">Night revision & write 3 key takeaways</span></div></div>
+      
+      <div class="section-label" style="margin-top:2rem;">Specific focus topics for today (Week ${weekNum}):</div>
+      <ul class="topic-list" style="margin-bottom:0.5rem;">
+    `;
+      topicsByWeek[weekNum].forEach((topic) => {
+        html += `<li><span class="dot dot-blue"></span> <span>${topic}</span></li>`;
+      });
+      html += `</ul>`;
+    }
+
+    view.innerHTML = html;
+
+    // Attach dynamic checkboxes
+    const tasks = view.querySelectorAll('.task-text');
+    tasks.forEach((taskSpan, index) => {
+      const parent = taskSpan.parentElement;
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.id = `dyn-chk-${dateStr}-${index}`;
+      checkbox.style.marginRight = '12px';
+      checkbox.style.marginTop = '2px';
+
+      parent.insertBefore(checkbox, taskSpan);
+
+      if (parent.classList.contains('task-cell')) {
+        parent.style.display = 'flex';
+        parent.style.alignItems = 'flex-start';
+      }
+
+      const saved = localStorage.getItem(checkbox.id);
+      if (saved === 'true') {
+        checkbox.checked = true;
+        taskSpan.style.textDecoration = 'line-through';
+        taskSpan.style.opacity = '0.5';
+      }
+
+      checkbox.addEventListener('change', (e) => {
+        localStorage.setItem(checkbox.id, e.target.checked);
+        if (e.target.checked) {
+          taskSpan.style.textDecoration = 'line-through';
+          taskSpan.style.opacity = '0.5';
+        } else {
+          taskSpan.style.textDecoration = 'none';
+          taskSpan.style.opacity = '1';
+        }
+      });
+    });
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Calendar Generation
+    const calWrapper = document.getElementById('calendar-wrapper');
+    if (calWrapper) {
+      const monthsData = [
+        { name: 'May 2026', days: 31, startDay: 5, mIndex: 4 }, // May 1 is Friday (0=Sun, 5=Fri)
+        { name: 'June 2026', days: 30, startDay: 1, mIndex: 5 } // June 1 is Monday
+      ];
+
+      const weekMapDays = [7, 7, 7, 10, 7, 7, 7, 9];
+      const weekMap = [];
+      weekMapDays.forEach((days, index) => {
+        for (let i = 0; i < days; i++) weekMap.push(index + 1);
+      });
+
+      const daysOfWeek = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+      let dayCounter = 0;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      monthsData.forEach(m => {
+        let html = `<div class="month-card"><div class="month-title">${m.name}</div><div class="calendar-grid">`;
+        daysOfWeek.forEach(d => html += `<div class="day-header">${d}</div>`);
+
+        for (let i = 0; i < m.startDay; i++) {
+          html += `<div class="day-cell empty"></div>`;
+        }
+
+        for (let i = 1; i <= m.days; i++) {
+          const isWeekend = (i + m.startDay - 1) % 7 === 0 || (i + m.startDay - 1) % 7 === 6;
+          const weekNum = weekMap[dayCounter] || 8;
+          dayCounter++;
+
+          const cellDate = new Date(2026, m.mIndex, i);
+          let extraClass = '';
+          if (cellDate < today) {
+            extraClass = ' passed';
+          }
+
+          html += `<div class="day-cell${extraClass}" id="cal-day-2026-${m.mIndex}-${i}" onclick="openDay(2026, ${m.mIndex}, ${i}, ${isWeekend}, ${weekNum}, this)">${i}</div>`;
+        }
+
+        html += `</div></div>`;
+        calWrapper.innerHTML += html;
+      });
+    }
+    const listItems = document.querySelectorAll('.topic-list li');
+    listItems.forEach((li, index) => {
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.id = 'topic-chk-' + index;
+      checkbox.style.marginRight = '8px';
+      checkbox.style.marginTop = '4px';
+      checkbox.style.flexShrink = '0';
+      checkbox.style.cursor = 'pointer';
+
+      const dot = li.querySelector('.dot');
+      if (dot) {
+        dot.after(checkbox);
+      } else {
+        li.prepend(checkbox);
+      }
+
+      const saved = localStorage.getItem(checkbox.id);
+      if (saved === 'true') {
+        checkbox.checked = true;
+        li.style.textDecoration = 'line-through';
+        li.style.opacity = '0.5';
+      }
+
+      checkbox.addEventListener('change', (e) => {
+        localStorage.setItem(checkbox.id, e.target.checked);
+        if (e.target.checked) {
+          li.style.textDecoration = 'line-through';
+          li.style.opacity = '0.5';
+        } else {
+          li.style.textDecoration = 'none';
+          li.style.opacity = '1';
+        }
+      });
+    });
+
+    const taskCells = document.querySelectorAll('.task-cell');
+    taskCells.forEach((cell, index) => {
+      const textSpan = document.createElement('span');
+      textSpan.innerHTML = cell.innerHTML;
+      cell.innerHTML = '';
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.id = 'daily-chk-' + index;
+      checkbox.style.marginRight = '8px';
+      checkbox.style.marginTop = '2px';
+      checkbox.style.cursor = 'pointer';
+
+      cell.style.display = 'flex';
+      cell.style.alignItems = 'flex-start';
+
+      cell.appendChild(checkbox);
+      cell.appendChild(textSpan);
+
+      const saved = localStorage.getItem(checkbox.id);
+      if (saved === 'true') {
+        checkbox.checked = true;
+        textSpan.style.textDecoration = 'line-through';
+        textSpan.style.opacity = '0.5';
+      }
+
+      checkbox.addEventListener('change', (e) => {
+        localStorage.setItem(checkbox.id, e.target.checked);
+        if (e.target.checked) {
+          textSpan.style.textDecoration = 'line-through';
+          textSpan.style.opacity = '0.5';
+        } else {
+          textSpan.style.textDecoration = 'none';
+          textSpan.style.opacity = '1';
+        }
+      });
+    });
+    // Dynamic Days Left calculation
+    const endDate = new Date('2026-06-30T23:59:59');
+    const today = new Date();
+    const timeDiff = endDate.getTime() - today.getTime();
+    let daysLeft = Math.ceil(timeDiff / (1000 * 3600 * 24));
+    if (daysLeft < 0) daysLeft = 0;
+
+    const daysLeftElement = document.getElementById('days-left');
+    if (daysLeftElement) {
+      daysLeftElement.innerText = daysLeft;
+    }
+
+    // Default open current date, or May 1st if current date is outside range
+    const realToday = new Date();
+    const currentDayElement = document.getElementById(`cal-day-2026-${realToday.getMonth()}-${realToday.getDate()}`);
+    if (currentDayElement) {
+      currentDayElement.click();
+    } else {
+      const firstDayElement = document.getElementById('cal-day-2026-4-1');
+      if (firstDayElement) firstDayElement.click();
+    }
+  });
+</script>
